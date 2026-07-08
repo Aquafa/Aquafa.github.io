@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遊戲大廳｜Game Lobby</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh;
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+    background:linear-gradient(180deg,#0b1035 0%,#12224d 45%,#0a3d62 100%);
+    color:#fff; overflow-x:hidden;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  /* 漂浮裝飾 */
+  .float { position:fixed; font-size:26px; opacity:.5; animation:drift linear infinite; pointer-events:none; z-index:0; }
+  @keyframes drift {
+    from { transform:translateY(105vh) rotate(0deg); }
+    to   { transform:translateY(-10vh) rotate(30deg); }
+  }
+  header { text-align:center; padding:56px 20px 10px; position:relative; z-index:1; }
+  h1 {
+    font-size:clamp(34px,7vw,56px); letter-spacing:8px; color:#ffe66d;
+    text-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 30px rgba(255,230,109,.4);
+  }
+  .sub { margin-top:12px; font-size:clamp(14px,3vw,18px); color:#aee3ff; letter-spacing:3px; }
+  main {
+    display:flex; flex-wrap:wrap; gap:34px; justify-content:center;
+    padding:44px 24px 30px; max-width:1000px; position:relative; z-index:1;
+  }
+  .card {
+    width:380px; max-width:92vw; border-radius:24px; overflow:hidden;
+    text-decoration:none; color:#fff; position:relative;
+    box-shadow:0 12px 40px rgba(0,0,0,.45);
+    transition:transform .25s, box-shadow .25s;
+    border:3px solid rgba(255,255,255,.15);
+  }
+  .card:hover { transform:translateY(-10px) scale(1.02); box-shadow:0 22px 60px rgba(0,0,0,.6); border-color:#ffe66d; }
+  .banner { height:190px; display:flex; align-items:center; justify-content:center; font-size:74px; gap:14px; }
+  .space  { background:linear-gradient(160deg,#1a1a3e,#3a0ca3 70%,#0b0b23); }
+  .ocean  { background:linear-gradient(160deg,#1d7fbf,#0a3d62 75%,#062b45); }
+  .banner span { animation:bob 2.6s ease-in-out infinite; }
+  .banner span:nth-child(2) { animation-delay:.4s; }
+  .banner span:nth-child(3) { animation-delay:.8s; }
+  @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+  .info { background:rgba(4,26,46,.92); padding:22px 24px 26px; }
+  .info h2 { font-size:24px; color:#ffe66d; margin-bottom:8px; }
+  .info p { font-size:15px; line-height:1.7; color:#cfe9ff; min-height:75px; }
+  .tags { margin:12px 0 18px; display:flex; gap:8px; flex-wrap:wrap; }
+  .tag { font-size:12.5px; padding:4px 12px; border-radius:999px; background:rgba(77,217,255,.15); border:1px solid rgba(77,217,255,.45); color:#9adcff; }
+  .play {
+    display:block; text-align:center; padding:13px; border-radius:14px;
+    font-size:19px; font-weight:bold; letter-spacing:4px;
+    background:linear-gradient(180deg,#ffb142,#ff793f); color:#4a1d00;
+    box-shadow:0 4px 0 #c9522b;
+  }
+  .card:hover .play { background:linear-gradient(180deg,#ffe66d,#ffb142); }
+  footer { padding:26px 20px 36px; color:#6f9cbe; font-size:13.5px; letter-spacing:2px; position:relative; z-index:1; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🎮 遊戲大廳</h1>
+    <div class="sub">GAME LOBBY ─ 選一款遊戲開始冒險吧！</div>
+  </header>
+
+  <main>
+    <a class="card" href="/shooter-game/">
+      <div class="banner space"><span>🚀</span><span>👾</span><span>⭐</span></div>
+      <div class="info">
+        <h2>星際闖關射擊</h2>
+        <p>駕駛戰機衝進星際戰場！一路過關斬將收集強化道具，多重火力、飛彈、護盾通通用上，最後挑戰超巨大魔王！</p>
+        <div class="tags">
+          <span class="tag">🕹️ 射擊闖關</span><span class="tag">👑 魔王戰</span><span class="tag">🎵 原創音樂</span>
+        </div>
+        <span class="play">▶ 開始遊戲</span>
+      </div>
+    </a>
+
+    <a class="card" href="/super-racer/">
+      <div class="banner ocean"><span>🏎️</span><span>🐬</span><span>🐢</span></div>
+      <div class="info">
+        <h2>超級賽車：海底尋父大冒險</h2>
+        <p>開著泡泡賽車潛入海底世界！穿越珊瑚礁、海草森林、沉船與神祕洞穴，靠海豚、鯊魚、海龜三位夥伴的能力，沿著線索找回失蹤的爸爸！</p>
+        <div class="tags">
+          <span class="tag">🏁 海底競速</span><span class="tag">🐬 生物能力</span><span class="tag">📜 尋父故事</span>
+        </div>
+        <span class="play">▶ 開始遊戲</span>
+      </div>
+    </a>
+  </main>
+
+  <footer>更多遊戲製作中…… 敬請期待 ✨</footer>
+
+<script>
+  // 漂浮的星星與泡泡背景
+  const items = ["⭐","🫧","✨","🐟","🪐","🫧"];
+  for (let i = 0; i < 14; i++) {
+    const d = document.createElement("div");
+    d.className = "float";
+    d.textContent = items[i % items.length];
+    d.style.left = (Math.random() * 96) + "vw";
+    d.style.fontSize = (14 + Math.random() * 22) + "px";
+    d.style.animationDuration = (14 + Math.random() * 18) + "s";
+    d.style.animationDelay = (-Math.random() * 20) + "s";
+    document.body.appendChild(d);
+  }
+</script>
+</body>
+</html>
